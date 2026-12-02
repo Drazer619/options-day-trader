@@ -9,3 +9,7 @@ __pycache__/
 *.pyc
 .venv/
 .env
+
+# PhyQuest build outputs and signing keys
+physics-app/tools/*.p12
+physics-app/dist/
