@@ -7,10 +7,10 @@ def make_icon(path, size=192):
     S = size * 4
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, S - 1, S - 1], radius=S // 4, fill=(88, 204, 2, 255))
-    d.rounded_rectangle([0, int(S * 0.78), S - 1, S - 1], radius=S // 4, fill=(70, 163, 2, 255))
-    d.rectangle([0, int(S * 0.78), S - 1, int(S * 0.86)], fill=(70, 163, 2, 255))
-    d.rounded_rectangle([0, 0, S - 1, int(S * 0.86)], radius=S // 4, fill=(88, 204, 2, 255))
+    d.rounded_rectangle([0, 0, S - 1, S - 1], radius=S // 4, fill=(91, 75, 219, 255))
+    d.rounded_rectangle([0, int(S * 0.78), S - 1, S - 1], radius=S // 4, fill=(67, 53, 184, 255))
+    d.rectangle([0, int(S * 0.78), S - 1, int(S * 0.86)], fill=(67, 53, 184, 255))
+    d.rounded_rectangle([0, 0, S - 1, int(S * 0.86)], radius=S // 4, fill=(91, 75, 219, 255))
     c = S / 2
     w = S * 0.028
     for ang in (0, 60, 120):
@@ -22,8 +22,8 @@ def make_icon(path, size=192):
             pts.append((c + x * math.cos(r) - y * math.sin(r), c * 0.95 + x * math.sin(r) + y * math.cos(r)))
         d.line(pts, fill=(255, 255, 255, 255), width=int(w), joint="curve")
     r = S * 0.1
-    d.ellipse([c - r, c * 0.95 - r, c + r, c * 0.95 + r], fill=(255, 200, 0, 255))
-    for ang, col in ((20, (28, 176, 246)), (200, (255, 75, 75))):
+    d.ellipse([c - r, c * 0.95 - r, c + r, c * 0.95 + r], fill=(255, 176, 32, 255))
+    for ang, col in ((20, (43, 182, 115)), (200, (239, 68, 68))):
         a = math.radians(ang)
         ex, ey = c + 0.36 * S * math.cos(a) * 0.98, c * 0.95 + 0.14 * S * math.sin(a)
         er = S * 0.045

@@ -23,7 +23,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         Window w = getWindow();
-        w.setStatusBarColor(0xFF1CB0F6);
+        w.setStatusBarColor(0xFF5B4BDB);
 
         webView = new WebView(this);
         WebSettings s = webView.getSettings();

@@ -12,4 +12,3 @@ __pycache__/
 
 # PhyQuest build outputs and signing keys
 physics-app/tools/*.p12
-physics-app/dist/

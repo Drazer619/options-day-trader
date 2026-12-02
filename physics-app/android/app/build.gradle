@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.phyquest.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.phyquest.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    // The web app lives in ../../web and is packaged as assets/www
+    sourceSets { main { assets.srcDirs = ['src/main/assets-gen'] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+
+tasks.register('copyWeb', Copy) {
+    from '../../web'
+    into 'src/main/assets-gen/www'
+}
+preBuild.dependsOn copyWeb

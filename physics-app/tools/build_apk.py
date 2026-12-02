@@ -16,7 +16,7 @@ APKSIG = f"{TOOLS}/apksig-2.3.0.jar"
 PKG = "com.phyquest.app"
 LABEL = "PhyQuest 12"
 VERSION_CODE, VERSION_NAME = 1, "1.0"
-MIN_SDK, TARGET_SDK = 21, 34
+MIN_SDK, TARGET_SDK = 24, 34
 ICON_ID = 0x7F010000  # drawable/ic_launcher
 
 # ---------------- binary XML (AXML) ----------------
@@ -172,7 +172,7 @@ def main():
     run(["javac", "-nowarn", "--release", "8", "-d", f"{tmp}/stubcls"] + stubs)
     run(["javac", "-nowarn", "--release", "8", "-cp", f"{tmp}/stubcls", "-d", f"{tmp}/cls"] + srcs)
     # 2. dex
-    run(["java", "-cp", DX, "com.android.dx.command.Main", "--dex", "--min-sdk-version=21", f"--output={tmp}/classes.dex", f"{tmp}/cls"])
+    run(["java", "-cp", DX, "com.android.dx.command.Main", "--dex", "--min-sdk-version=24", f"--output={tmp}/classes.dex", f"{tmp}/cls"])
     # 3. icon
     sys.path.insert(0, HERE)
     from make_icon import make_icon
@@ -194,7 +194,7 @@ def main():
              "-alias", "phyquest", "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
              "-dname", "CN=PhyQuest Debug"])
     run(["javac", "-nowarn", "-cp", APKSIG, "-d", f"{tmp}/signcls", f"{HERE}/Sign.java"])
-    run(["java", "-cp", f"{APKSIG}:{tmp}/signcls", "Sign", ks, "android", "phyquest", unsigned, out_apk])
+    run(["java"] + [f"--add-exports=java.base/sun.security.{m}=ALL-UNNAMED" for m in ("x509", "pkcs", "util")] + ["-cp", f"{APKSIG}:{tmp}/signcls", "Sign", ks, "android", "phyquest", unsigned, out_apk])
     shutil.rmtree(tmp)
     print("APK:", out_apk, os.path.getsize(out_apk), "bytes")
 

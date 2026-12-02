@@ -4,7 +4,7 @@ import java.security.*;
 import java.security.cert.X509Certificate;
 import java.util.*;
 
-/** Signs an APK (v1 + v2) using apksig. Args: keystore.p12 password alias in.apk out.apk */
+/** Signs an APK (v2; minSdk 24) using apksig. Args: keystore.p12 password alias in.apk out.apk */
 public class Sign {
     public static void main(String[] a) throws Exception {
         KeyStore ks = KeyStore.getInstance("PKCS12");
@@ -14,7 +14,7 @@ public class Sign {
         ApkSigner.SignerConfig sc = new ApkSigner.SignerConfig.Builder("CERT", key, Collections.singletonList(cert)).build();
         new ApkSigner.Builder(Collections.singletonList(sc))
             .setInputApk(new File(a[3])).setOutputApk(new File(a[4]))
-            .setV1SigningEnabled(true).setV2SigningEnabled(true)
+            .setV1SigningEnabled(false).setV2SigningEnabled(true)
             .build().sign();
         System.out.println("signed " + a[4]);
     }
