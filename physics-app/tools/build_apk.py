@@ -13,9 +13,15 @@ TOOLS = os.environ.get("ABT", "/opt/abt")
 DX = f"{TOOLS}/dalvik-dx-16.0.1.jar"
 APKSIG = f"{TOOLS}/apksig-2.3.0.jar"
 
-PKG = "com.phyquest.app"
-LABEL = "PhyQuest 12"
-VERSION_CODE, VERSION_NAME = 1, "1.0"
+# Overridable so the same script builds other apps on this WebView shell (e.g. SciQuest 12).
+PKG = os.environ.get("APP_PKG", "com.phyquest.app")
+LABEL = os.environ.get("APP_LABEL", "PhyQuest 12")
+WEB_DIR = os.environ.get("APP_WEB", os.path.join(ROOT, "web"))
+OUT_APK = os.environ.get("APP_OUT", os.path.join(ROOT, "dist", "PhyQuest12.apk"))
+ICON_BG = tuple(int(os.environ.get("APP_ICON_BG", "91,75,219").split(",")[i]) for i in range(3))
+ACTIVITY = "com.phyquest.app.MainActivity"  # the shared Java shell class
+SKIP = ("test-", "validate.js", "labs-ids.txt")
+VERSION_CODE, VERSION_NAME = int(os.environ.get("APP_VERSION_CODE", "1")), os.environ.get("APP_VERSION_NAME", "1.0")
 MIN_SDK, TARGET_SDK = 24, 34
 ICON_ID = 0x7F010000  # drawable/ic_launcher
 
@@ -55,7 +61,7 @@ def string_pool(strings, utf8=False):
 # manifest tree: (tag, [(ns?, name, type, value)], children)
 def manifest_tree():
     A = lambda n, t, v: (True, n, t, v)
-    act = ("activity", [A("name", T_STR, ".MainActivity"), A("exported", T_BOOL, True),
+    act = ("activity", [A("name", T_STR, ACTIVITY), A("exported", T_BOOL, True),
                         A("screenOrientation", T_INT, 1), A("configChanges", T_HEX, 0x4A0)],
            [("intent-filter", [], [
                ("action", [A("name", T_STR, "android.intent.action.MAIN")], []),
@@ -164,7 +170,8 @@ def run(cmd):
 
 
 def main():
-    out_apk = os.path.join(ROOT, "dist", "PhyQuest12.apk")
+    out_apk = OUT_APK
+    os.makedirs(os.path.dirname(out_apk), exist_ok=True)
     tmp = tempfile.mkdtemp()
     # 1. compile
     stubs = glob.glob(f"{HERE}/stubs/**/*.java", recursive=True)
@@ -176,14 +183,16 @@ def main():
     # 3. icon
     sys.path.insert(0, HERE)
     from make_icon import make_icon
-    icon = f"{tmp}/ic_launcher.png"; make_icon(icon, 192)
+    icon = f"{tmp}/ic_launcher.png"; make_icon(icon, 192, ICON_BG)
     entries = [("AndroidManifest.xml", build_axml(manifest_tree()), False),
                ("classes.dex", open(f"{tmp}/classes.dex", "rb").read(), False),
                ("resources.arsc", build_arsc("res/drawable/ic_launcher.png"), True),
                ("res/drawable/ic_launcher.png", open(icon, "rb").read(), True)]
-    web = os.path.join(ROOT, "web")
+    web = WEB_DIR
     for dp, _, fs in os.walk(web):
         for f in sorted(fs):
+            if f.startswith(SKIP[0]) or f in SKIP[1:]:
+                continue
             p = os.path.join(dp, f)
             entries.append(("assets/www/" + os.path.relpath(p, web).replace(os.sep, "/"), open(p, "rb").read(), False))
     unsigned = f"{tmp}/unsigned.apk"; write_zip(unsigned, entries)

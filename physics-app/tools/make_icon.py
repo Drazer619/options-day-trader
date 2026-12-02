@@ -3,14 +3,14 @@ import math
 from PIL import Image, ImageDraw
 
 
-def make_icon(path, size=192):
+def make_icon(path, size=192, bg=(91, 75, 219)):
     S = size * 4
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, S - 1, S - 1], radius=S // 4, fill=(91, 75, 219, 255))
-    d.rounded_rectangle([0, int(S * 0.78), S - 1, S - 1], radius=S // 4, fill=(67, 53, 184, 255))
-    d.rectangle([0, int(S * 0.78), S - 1, int(S * 0.86)], fill=(67, 53, 184, 255))
-    d.rounded_rectangle([0, 0, S - 1, int(S * 0.86)], radius=S // 4, fill=(91, 75, 219, 255))
+    d.rounded_rectangle([0, 0, S - 1, S - 1], radius=S // 4, fill=bg + (255,))
+    d.rounded_rectangle([0, int(S * 0.78), S - 1, S - 1], radius=S // 4, fill=tuple(int(c * 0.74) for c in bg) + (255,))
+    d.rectangle([0, int(S * 0.78), S - 1, int(S * 0.86)], fill=tuple(int(c * 0.74) for c in bg) + (255,))
+    d.rounded_rectangle([0, 0, S - 1, int(S * 0.86)], radius=S // 4, fill=bg + (255,))
     c = S / 2
     w = S * 0.028
     for ang in (0, 60, 120):

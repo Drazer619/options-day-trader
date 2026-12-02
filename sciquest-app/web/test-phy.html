@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#5B4BDB">
+<title>SciQuest 12</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="mini-mascot" aria-hidden="true"></span>SciQuest</div>
+    <div class="stats">
+      <button class="stat" id="st-streak" aria-label="Day streak"><span class="ico">🔥</span><b>0</b></button>
+      <button class="stat" id="st-xp" aria-label="Total XP"><span class="ico">⚡</span><b>0</b></button>
+      <button class="stat" id="st-due" aria-label="Cards due for review"><span class="ico">🧠</span><b>0</b></button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <nav id="tabbar">
+    <button data-tab="learn" class="active"><span>🏠</span>Learn</button>
+    <button data-tab="review"><span>🧠</span>Review</button>
+    <button data-tab="labs"><span>🔬</span>Labs</button>
+    <button data-tab="profile"><span>👤</span>Profile</button>
+  </nav>
+</div>
+
+<section id="lesson" hidden>
+  <div class="lesson-top">
+    <button class="icon-btn" id="ls-close" aria-label="Quit">✕</button>
+    <div class="bar"><div class="fill" id="ls-progress"></div></div>
+    <div class="ls-hearts" id="ls-tag"></div>
+  </div>
+  <div class="lesson-body" id="ls-body"></div>
+  <div class="lesson-foot" id="ls-foot">
+    <div class="fb" id="ls-fb"></div>
+    <button class="btn primary big" id="ls-check" disabled>Check</button>
+  </div>
+</section>
+
+<div id="modal" hidden><div class="modal-card" id="modal-card"></div></div>
+<canvas id="confetti"></canvas>
+<script src="phy-bank.js"></script>
+<script src="helpers.js"></script>
+<script src="physics.js"></script>
+<script>var CHEM_A=[],CHEM_B=[],BIO_A=[],BIO_B=[];</script>
+
+<script src="chemistry.js"></script>
+
+
+<script src="biology.js"></script>
+<script src="labs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
